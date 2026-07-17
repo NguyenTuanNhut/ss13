@@ -1,0 +1,90 @@
+LỊCH SỬ CÁC CÂU LỆNH HƯỚNG DẪN AI THIẾT KẾ HỆ THỐNG (ITERATIVE PROMPTING HISTORY)
+Dự án: Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)
+--------------------------------------------------------------------------------
+
+[PROMPT 1: THIẾT LẬP BỐI CẢNH VÀ XÁC ĐỊNH PHẠM VI HỆ THỐNG]
+"Chào bạn, tôi là một chuyên gia tư vấn CNTT kiêm Phân tích viên hệ thống (IT Consultant & System Analyst). Tôi đang chuẩn bị thiết kế một hệ thống phần mềm có tên là 'Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)'.
+Hệ thống này sẽ được triển khai cho chuỗi các quán Karaoke nhằm tối ưu hóa quy trình đặt phòng, bán hàng dịch vụ tại quầy, quản lý kho hàng và phân tích doanh thu.
+
+Hãy đóng vai trò là một Kiến trúc sư phần mềm (Software Architect) có kinh nghiệm. Hãy cùng tôi xây dựng tài liệu Đặc tả Yêu cầu Phần mềm (SRS - Software Requirements Specification) cho hệ thống này.
+Trước tiên, hãy giúp tôi phác thảo cơ cấu tổ chức sơ bộ của tài liệu SRS này bao gồm các mục chính cần có.
+Đồng thời, xác định rõ:
+- Ít nhất 3 phân hệ (Module) cốt lõi của hệ thống (bao gồm các chức năng chính của từng phân hệ).
+- Ít nhất 3 đối tượng người dùng (Actors) chính tham gia vào hệ thống và vai trò của họ.
+
+Hãy viết câu trả lời ngắn gọn, tập trung vào cấu trúc tài liệu và định vị vai trò của các phân hệ/đối tượng trước khi chúng ta đi sâu vào chi tiết ở các prompt sau."
+
+--------------------------------------------------------------------------------
+
+[PROMPT 2: CHI TIẾT HÓA PHÂN HỆ VÀ XÂY DỰNG USER STORIES]
+"Cảm ơn cấu trúc tài liệu bạn đã đề xuất. Bây giờ chúng ta sẽ đi vào chi tiết Phần 1: Các phân hệ cốt lõi và Đối tượng sử dụng.
+Dựa trên 3 Actors đã xác định (Khách hàng - Customer, Nhân viên phục vụ/Thu ngân - Staff/Receptionist, Quản lý chi nhánh - Manager). Bạn hãy viết các User Stories chi tiết theo định dạng chuẩn:
+'Là một [Actor], tôi muốn [Hành động] để [Lợi ích/Mục tiêu]'.
+
+Yêu cầu:
+- Mỗi Actor phải có ít nhất 3 User Stories phản ánh đúng vai trò thực tế của họ trong hệ thống Karaoke Booking & POS.
+- Với mỗi User Story, hãy bổ sung thêm Tiêu chí chấp nhận (Acceptance Criteria) dưới dạng danh sách gạch đầu dòng để kiểm thử viên có thể kiểm tra được.
+- Đảm bảo các User Stories bao phủ đủ các phân hệ: Đặt phòng trực tuyến/tại quầy, POS đặt đồ ăn/nước uống, Tính tiền giờ tự động theo khung giờ, Quản lý nhập/xuất kho và Báo cáo doanh thu."
+
+--------------------------------------------------------------------------------
+
+[PROMPT 3: VẼ SƠ ĐỒ USE CASE BẰNG MERMAID VÀ HIỆU CHỈNH CHỨC NĂNG]
+"Rất tốt. Hãy tổng hợp các User Stories trên thành một sơ đồ Use Case tổng quát cho toàn bộ hệ thống bằng mã Mermaid (Mermaid Use Case Diagram).
+Yêu cầu sơ đồ:
+- Thể hiện rõ các Actor: Customer, Staff, Manager và mối quan hệ của họ với các Use Cases tương ứng.
+- Sử dụng các liên kết chỉ hướng rõ ràng.
+- Sử dụng các mối quan hệ `<<include>>` hoặc `<<extend>>` nếu cần thiết (ví dụ: Thanh toán hóa đơn cần `<<include>>` tính tiền giờ và `<<include>>` cập nhật số lượng kho hàng).
+
+*Lưu ý sửa lỗi*: Hãy kiểm tra kỹ cú pháp Mermaid Use Case để tránh lỗi cú pháp vẽ vòng tròn hoặc ký tự đặc biệt trong nhãn (nhãn chứa dấu ngoặc tròn thì cần để trong dấu nháy kép, ví dụ: UC1(\"Đặt phòng online\")). Đảm bảo mã Mermaid hợp lệ và có thể render trực tiếp."
+
+--------------------------------------------------------------------------------
+
+[PROMPT 4: THIẾT KẾ CƠ SỞ DỮ LIỆU (ERD) BAN ĐẦU]
+"Bây giờ chúng ta chuyển sang thiết kế Cơ sở dữ liệu cho hệ thống này.
+Hãy thiết kế một sơ đồ Entity Relationship Diagram (ERD) dạng cơ sở dữ liệu quan hệ (Relational Database) mô tả các thực thể cần thiết bằng mã Mermaid (Mermaid ERD).
+Các thực thể tối thiểu phải bao gồm:
+- Customers (Khách hàng)
+- Employees (Nhân viên)
+- Rooms (Phòng hát - lưu trữ mã phòng, tên phòng, loại phòng như VIP/Thường, trạng thái phòng)
+- Bookings (Đơn đặt phòng)
+- Invoices (Hóa đơn thanh toán)
+- ServiceItems (Đồ ăn, thức uống, dịch vụ khác)
+- InvoiceDetails (Chi tiết hóa đơn dịch vụ gọi kèm)
+
+Yêu cầu:
+- Xác định rõ Primary Key (PK) và Foreign Key (FK) cho mỗi bảng.
+- Chỉ ra mối quan hệ giữa các bảng (ví dụ: 1-N, 1-1, N-N) kèm theo ký hiệu đầu kết nối chuẩn Mermaid (ví dụ: `||--|{` hoặc `||--||`).
+- Hãy viết mã Mermaid ERD chi tiết và chuẩn xác."
+
+--------------------------------------------------------------------------------
+
+[PROMPT 5: HIỆU CHỈNH ERD ĐỂ ĐÁP ỨNG NGHIỆP VỤ PHỨC TẠP (GIỜ VÀNG & QUẢN LÝ KHO)]
+"Tôi nhận thấy sơ đồ ERD hiện tại chưa giải quyết tốt các bài toán thực tế sau:
+1. **Giá phòng động**: Giá phòng thay đổi theo loại phòng (VIP/Thường) và theo khung giờ hát (ví dụ: Giờ vàng từ 18:00 - 23:00 giá cao hơn giờ thường; Ngày cuối tuần giá cao hơn ngày thường).
+2. **Quản lý kho**: Cần lưu vết số lượng tồn kho của các `ServiceItems` (ví dụ: lon bia, đĩa hoa quả) khi nhân viên xuất kho để phục vụ khách, tránh thất thoát.
+3. **Quá trình chuyển đổi trạng thái phòng**: Làm sao để lưu lại lịch sử thời gian check-in thực tế và check-out thực tế của khách để tính tiền giờ chính xác từng phút?
+
+Hãy điều chỉnh lại thiết kế cơ sở dữ liệu để giải quyết các vấn đề trên. Bổ sung các bảng mới hoặc thêm các trường cần thiết (ví dụ: bảng `RoomRates` cho giá phòng theo khung giờ, thêm trường `StockQuantity` vào bảng `ServiceItems`, thêm các trường `CheckInTime`, `CheckOutTime` và `TotalAmount` vào bảng `Invoices`/`Bookings`). 
+Hãy viết lại mã Mermaid ERD sau khi đã tối ưu hóa."
+
+--------------------------------------------------------------------------------
+
+[PROMPT 6: THIẾT KẾ LUỒNG NGHIỆP VỤ CHI TIẾT (SEQUENCE DIAGRAM) VÀ THIẾT KẾ API]
+"Hãy mô tả luồng nghiệp vụ 'Check-out và Thanh toán hóa đơn cho khách' (đây là luồng phức tạp nhất vì cần tính tiền giờ dựa trên thời gian hát thực tế, cộng với tiền dịch vụ ăn uống đã gọi, áp dụng thuế/phí dịch vụ và giảm giá nếu có, cuối cùng là cập nhật lại trạng thái phòng về 'Cleaning' hoặc 'Empty' và trừ tồn kho).
+
+Hãy thực hiện 2 nhiệm vụ:
+1. Vẽ một sơ đồ Sequence Diagram bằng mã Mermaid thể hiện sự tương tác giữa các thành phần: Staff (Actor), Frontend/App POS, Backend System, Database, và Payment Gateway (Cổng thanh toán điện tử như Momo/VNPAY).
+2. Viết tài liệu đặc tả 3 API cốt lõi phục vụ luồng này dưới dạng chuẩn RESTful API. Mỗi API cần có: Method, Endpoint, Request Header, Request Body (JSON), Response Body (JSON - cho cả trường hợp Thành công 200 OK và Thất bại 400/404)."
+
+--------------------------------------------------------------------------------
+
+[PROMPT 7: TỔNG HỢP, ĐỊNH DẠNG VÀ HOÀN THIỆN TÀI LIỆU SRS CHUYÊN NGHIỆP]
+"Tuyệt vời. Bây giờ, hãy tổng hợp tất cả các nội dung chúng ta đã phân tích và thiết kế ở các bước trên thành một bản tài liệu Đặc tả Hệ thống (Software Requirements Specification - SRS) hoàn chỉnh, chuyên nghiệp và có chiều sâu.
+
+Yêu cầu về mặt nội dung và cấu trúc:
+1. **Bố cục khoa học**: Chia làm các phần rõ ràng (Giới thiệu, Kiến trúc hệ thống, Yêu cầu chức năng & User Stories, Thiết kế Cơ sở Dữ liệu & Sơ đồ ERD, Luồng nghiệp vụ & Sơ đồ Sequence, Đặc tả API, Yêu cầu phi chức năng).
+2. **Tính logic và đầy đủ**: Tích hợp toàn bộ các sơ đồ Mermaid (Use Case, ERD cải tiến, Sequence Diagram) mà chúng ta đã thống nhất. Đảm bảo mã Mermaid không bị lỗi cú pháp.
+3. **Chuẩn tài liệu thực tế**: Viết tài liệu với giọng văn khách quan, học thuật của một IT Consultant chuyên nghiệp.
+4. **Không chứa nội dung thừa**: Loại bỏ hoàn toàn tất cả các lời thoại thừa của AI (ví dụ: 'Dưới đây là tài liệu của bạn...', 'Hy vọng tài liệu này giúp ích...', 'Nếu bạn cần sửa gì thêm...'). Tài liệu bắt đầu thẳng bằng tiêu đề chính 'TÀI LIỆU ĐẶC TẢ HỆ THỐNG...' và kết thúc bằng hết nội dung kỹ thuật.
+
+Hãy xuất bản tài liệu này dưới định dạng Markdown chuẩn."
